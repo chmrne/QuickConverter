@@ -52,46 +52,49 @@ public class Main {
 
 
     public static void main(String[] args) {
+        System.out.println("====================================================");
+        System.out.println("Welcome to Quick Converter v 0.1 ");
+        System.out.println("====================================================");
 
         String pdffile;
 
         if (args.length>0){
             pdffile = args[0];
             System.out.println("Received " + pdffile);
-        }else{
-            Scanner scanpdf = new Scanner(System.in);
-            System.out.println("Write the pdf file's path : ");
-            pdffile = scanpdf.next();
-
-        }
-        //Variables 
-        Scanner scanCmd = new Scanner(System.in);
-        int command;
-        
-
-        System.out.println("====================================================");
-        System.out.println("Welcome to Quick Converter v 0.1 ");
-        System.out.println("====================================================");
-        System.out.println("How Can We Serve You : ");
-        System.out.println("Press 1 if you want to convert a pdf file to image");
-        System.out.println("press 2 if you want to convert an image file to pdf");
-        System.out.println("press 3 to exit the Software");
-        System.out.println("Enter Your Command : ");
-        command = scanCmd.nextInt();
-
-        
-        if (command == 1 ){
             convertPdfToImg(pdffile);
+        }else{
+            //Variables 
+            Scanner scanCmd = new Scanner(System.in);
+            int command;
+        
+
+
+            System.out.println("How Can We Serve You : ");
+            System.out.println("==>Press 1 if you want to convert a pdf file to image");
+            System.out.println("==>press 2 if you want to convert an image file to pdf");
+            System.out.println("==>press 3 to exit the Software");
+            System.out.println(">>Enter Your Command : ");
+            command = scanCmd.nextInt();
+
+        
+            if (command == 1 ){
+                Scanner scanpdf = new Scanner(System.in);
+                System.out.println("Write the pdf file's path : ");
+                pdffile = scanpdf.next();
+                convertPdfToImg(pdffile);
+            }
+            if (command == 2){
+                convertImgToPdf();
+            }
+            if (command == 3){
+                System.out.println("GoodBye");
+                return;
+            }
+            if (command != 1 && command != 2 && command != 3){
+                System.out.println("there is no command like this");
+            }
+
         }
-        if (command == 2){
-            convertImgToPdf();
-        }
-        if (command == 3){
-            System.out.println("GoodBye");
-            return;
-        }
-        if (command != 1 && command != 2 && command != 3){
-            System.out.println("there is no command like this");
-        }
+
     }   
 }
