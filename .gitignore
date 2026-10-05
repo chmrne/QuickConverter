@@ -1,0 +1,15 @@
+# Maven
+target/
+
+# Compiled Java
+*.class
+
+# Generated Maven files
+dependency-reduced-pom.xml
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
