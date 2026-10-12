@@ -4,7 +4,6 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Scanner;
 
 import javax.imageio.ImageIO;
 
@@ -77,12 +76,9 @@ public class imgFile {
                 size[3]  // height
             );
         }
-
-            Scanner pdfname = new Scanner(System.in);
-            System.out.println("enter your pdf file name : ");
-            String pdfFileName = pdfname.next();
+        
             System.out.println("Converting ...");
-            document.save(pdfFileName +".pdf");
+            document.save("document.pdf");
             document.close();
 
             

@@ -62,6 +62,7 @@ public class Main {
             pdffile = args[0];
             System.out.println("Received " + pdffile);
             convertPdfToImg(pdffile);
+            return;
         }else{
             //Variables 
             Scanner scanCmd = new Scanner(System.in);
@@ -82,9 +83,11 @@ public class Main {
                 System.out.println("Write the pdf file's path : ");
                 pdffile = scanpdf.next();
                 convertPdfToImg(pdffile);
+                return;
             }
             if (command == 2){
                 convertImgToPdf();
+                return;
             }
             if (command == 3){
                 System.out.println("GoodBye");

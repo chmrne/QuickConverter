@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Scanner;
 
 import javax.imageio.ImageIO;
 
@@ -16,29 +15,23 @@ public class pdfFile {
     private boolean exists;
     private int pages;
 
-
+//setter and getter for the pdfPath
 
     public void setPdfPath(String pdfPath) {
         this.pdfPath = pdfPath;
     }
-
-
-
     public String getPdfPath() {
         return pdfPath;
     }
 
 
-
+//checking if the pdf exists method
     public boolean checkPdfExistance(){
         Path pdfPath = Path.of(getPdfPath());
         exists = Files.exists(pdfPath);
         return exists;
     }
-
-
-
-
+//getting the number of pages method
     public int numberOfPages(){
         try {
             PDDocument document = Loader.loadPDF(new File(pdfPath));
@@ -50,19 +43,16 @@ public class pdfFile {
     }
 
 
-
+//convert to image method
     public void convertToImg(){
         try {
             PDDocument document = Loader.loadPDF(new File(pdfPath));
             PDFRenderer renderer = new PDFRenderer(document);
             BufferedImage[] image = new BufferedImage[pages];
-            String[] imgName = new String[pages];
-            Scanner scanImgName = new Scanner(System.in);
             for (int i =0; i<pages; i++){
                 image[i] = renderer.renderImage(i);
-                System.out.println("name your image file : ");
-                imgName[i] = scanImgName.next();
-                ImageIO.write(image[i], "jpg", new File(imgName[i] + ".jpg"));
+                System.out.println("Converting ... ");
+                ImageIO.write(image[i], "jpg", new File("P"+ i + ".jpg"));
             }
             
         } catch (IOException e) {
