@@ -16,11 +16,9 @@ public class Main {
         //convert to Image
         if (pdf.checkPdfExistance() == true){
             if (pdf.numberOfPages()>1){
-                System.out.println("Your file contains more than one page you need to name each new image's file name");
                 pdf.convertToImg();
             }
             if(pdf.numberOfPages()==1){
-                System.out.println("your file contains only one page name your image file : ");
                 pdf.convertToImg();
             }
     
@@ -34,6 +32,7 @@ public class Main {
         Scanner scanImg = new Scanner(System.in);
         System.out.println("Write the img file's path : ");
         String imgfile = scanImg.next();
+        scanImg.close();
 
         imgFile img = new imgFile();
         img.setImgPath(imgfile);
@@ -62,7 +61,6 @@ public class Main {
             pdffile = args[0];
             System.out.println("Received " + pdffile);
             convertPdfToImg(pdffile);
-            return;
         }else{
             //Variables 
             Scanner scanCmd = new Scanner(System.in);
